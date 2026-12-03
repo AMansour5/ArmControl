@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arm-control"
+version = "0.1.0"
+description = "Control simulated robotic arm in Mujuco using hand commands"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Ahmed Mansour" }]
+keywords = ["camera calibration", "opencv", "computer vision", "hand detection", "hand tracking", "robotic arm", "inverse kinematics", "MuJoCo"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+license = "MIT"
+license-files = ["LICENSE"]
+
+dependencies = [
+    "opencv-python>=4.12,<5",
+    "numpy>=1.26",
+    "PyYAML>=6.0.1",
+    "zope.interface>=6.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+
+
+[project.urls]
+Homepage = "https://github.com/AMansour5/ArmControl"
+
+[tool.setuptools.packages.find]
+include = ["arm_control*"]
+exclude = ["arm_control.tests*"]
+
+[tool.setuptools.package-data]
+ "arm_control.config" = ["*.yaml"]

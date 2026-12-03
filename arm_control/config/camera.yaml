@@ -1,0 +1,5 @@
+camera_index: /dev/video0
+width: 640
+height: 360
+preview_width: 640
+fps: 30

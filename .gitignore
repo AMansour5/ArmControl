@@ -1,0 +1,6 @@
+.vscode/
+.pytest_cache/
+*.pyc
+*.npz
+__pycache__/
+*.egg-info/
