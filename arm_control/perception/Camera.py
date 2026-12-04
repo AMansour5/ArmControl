@@ -9,7 +9,6 @@ class Camera:
         self.camera_index = camera_cfg.get("camera_index", 0)
         self.width = camera_cfg.get("width", 1280)
         self.height = camera_cfg.get("height", 720)
-        self.preview_width = camera_cfg.get("preview_width", 640)
         self.fps = camera_cfg.get("fps", 30)
         self.__capture = None
 
@@ -23,21 +22,18 @@ class Camera:
             raise RuntimeError(f"Failed to open camera: {e}")
 
     def __setupCamera(self):
-        try:
-            if self.__capture is not None:
-                self.__capture.set(cv2.CAP_PROP_FRAME_WIDTH, self.width)
-                self.__capture.set(cv2.CAP_PROP_FRAME_HEIGHT, self.height)
-                self.__capture.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
-                self.__capture.set(cv2.CAP_PROP_FPS, self.fps)
+        if self.__capture is not None:
+            self.__capture.set(cv2.CAP_PROP_FRAME_WIDTH, self.width)
+            self.__capture.set(cv2.CAP_PROP_FRAME_HEIGHT, self.height)
+            self.__capture.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
+            self.__capture.set(cv2.CAP_PROP_FPS, self.fps)
 
-                actual_w = int(self.__capture.get(cv2.CAP_PROP_FRAME_WIDTH))
-                actual_h = int(self.__capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
-                print(f"Requested {self.width}x{self.height}, camera reports {actual_w}x{actual_h}")
-                if actual_w != self.width or actual_h != self.height:
-                    raise DifferentImageSizeError("WARNING: camera did not accept the requested resolution. "
-                          "Update width/height to match what it reports.")
-        except Exception as e:
-            raise RuntimeError(f"Error setting up camera: {e}")
+            actual_w = int(self.__capture.get(cv2.CAP_PROP_FRAME_WIDTH))
+            actual_h = int(self.__capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
+            print(f"Requested {self.width}x{self.height}, camera reports {actual_w}x{actual_h}")
+            if actual_w != self.width or actual_h != self.height:
+                raise DifferentImageSizeError("Error: camera did not accept the requested resolution. "
+                        "Update width/height to match what it reports.")
 
     def getFrames(self):
         """Capture a frame from the camera."""
@@ -57,8 +53,3 @@ class Camera:
         if self.__capture is not None:
             self.__capture.release()
             self.__capture = None
-
-    def resize_for_preview(self, img):
-        h, w = img.shape[:2]
-        scale = self.preview_width / w
-        return cv2.resize(img, (self.preview_width, int(h * scale)))
