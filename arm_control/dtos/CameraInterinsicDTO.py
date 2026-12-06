@@ -10,7 +10,7 @@ class CameraInterinsicDTO:
     cy: float
     image_width: int
     image_height: int
-    distortion_coeffs: np.ndarray
+    distortion_coeffs: tuple
 
     @property
     def K(self) -> np.ndarray:
