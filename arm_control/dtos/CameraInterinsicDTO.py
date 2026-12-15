@@ -1,7 +1,7 @@
 import numpy as np
 from dataclasses import dataclass
 
-@dataclass
+@dataclass(frozen=True)
 class CameraInterinsicDTO:
     """Pinhole camera parameters for one camera at one resolution."""
     fx: float
