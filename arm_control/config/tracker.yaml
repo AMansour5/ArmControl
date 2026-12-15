@@ -1,3 +1,4 @@
-max_hands: 1
+model_path: models/hand_landmarker.task
 detection_confidence: 0.5
 tracking_confidence: 0.5
+input_is_mirrored: false
