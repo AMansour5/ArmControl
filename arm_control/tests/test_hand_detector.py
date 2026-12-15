@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from arm_control.scripts.HandDetector import draw_detections
+from arm_control.scripts.TestingHandDetector import draw_detections
 
 
 def test_draw_detections_marks_hand_landmarks():

@@ -6,6 +6,7 @@ from importlib.resources import files
 
 class Configurator:
     CAMERA = "camera"
+    TRACKER = "tracker"
 
     def __init__(self):
         self.__configFile = ""
@@ -39,6 +40,7 @@ class Configurator:
         packaged = files("arm_control.config")
         for name in (
             f"{Configurator.CAMERA}.yaml",
+            f"{Configurator.TRACKER}.yaml",
         ):
             destination = config_dir / name
             if not destination.exists():
@@ -60,6 +62,7 @@ class Configurator:
     def __validateType(self, data_type):
         supported_types = (
             Configurator.CAMERA,
+            Configurator.TRACKER,
         )
         if data_type not in supported_types:
             self.__raiseTypeError(data_type)
